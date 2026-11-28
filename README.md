@@ -20,7 +20,7 @@ This mod toolkit aims for a much more universal solution, without messing with t
 
 ## How it works
 
-Most games have a `move(float x, float y)` function, that is eventually called when using a gamepad or a keyboard.
+Most games have a `move(float x, float y)` function or equivalent, that is eventually called when using a gamepad or a keyboard.
 
 ```
                    +-------------------+                            +--------------------+
@@ -75,16 +75,16 @@ DirectInput gamepad --------------------------+
 
 ## Legal
 
-- This modification was developed using legally acquired software and requires a valid, legally obtained Steam copy of the base game to function.
+- This software was developed using legally acquired software and requires a valid, legally obtained Steam copy of the base game to function.
 - This software operates alongside the original game files at runtime. It does not modify, patch, or redistribute any proprietary game executables or copyrighted assets.
 - No digital rights management (DRM), anti-tamper, or copy-protection mechanisms were broken, bypassed, or circumvented during the development of this software, nor does this tool bypass such protections at runtime.
-- Any analysis of the original game executables was strictly limited to input-handling logic for the sole purpose of achieving interoperability with external hardware and software.
+- Analysis of the original game executables was strictly limited to input-handling logic for the sole purpose of achieving better interoperability with external hardware and software.
 - This software is provided 'as is' without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors be liable for any claim, damages, or other liability arising from its use.
 
 ## Slop warning
 
-This piece of software was created with generative AI, but was reviewed and cleaned up by a human (myself). I made sure the AI is not doing anything absolutely crazy, but there are many magic numbers/structs that I could not validate myself, and I had to trust not to be hallucinated.
+This piece of software was created with generative AI, but was reviewed and cleaned up by a human (me). I tried my best to check the AI is not doing anything crazy or dangerous, but there are many magic numbers/structs that I could not validate myself, and I had to trust not to be hallucinated.
 
-I tried to remove as much bloat as possible, the code it is now about 20% of what it was originally, but removing the remaining bloat becomes exponentially more tedious.
+Lot of bloat was removed, the code it is now about 20% of what it was originally, but removing the remaining bloat becomes exponentially more tedious.
 
-I don't claim authorship of this code, credit belongs to the open-source community whose code and collective knowledge were ingested by AI models without attribution or respect for their original software licenses.
+I don't claim authorship of this code, credit belongs to the open-source community whose code was ingested by AI models without attribution or respect for their original software licenses.
