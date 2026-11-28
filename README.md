@@ -81,7 +81,7 @@ DirectInput gamepad --------------------------+
 - Any analysis of the original game executables was strictly limited to input-handling logic for the sole purpose of achieving interoperability with external hardware and software.
 - This software is provided 'as is' without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors be liable for any claim, damages, or other liability arising from its use.
 
-# Slop warning
+## Slop warning
 
 This piece of software was created with generative AI, but was reviewed and cleaned up by a human (myself). I made sure the AI is not doing anything absolutely crazy, but there are many magic numbers/structs that I could not validate myself, and I had to trust not to be hallucinated.
 
