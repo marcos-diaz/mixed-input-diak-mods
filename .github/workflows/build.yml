@@ -1,4 +1,4 @@
-name: Build Game Mods
+name: Build mods
 
 on:
   workflow_dispatch:
@@ -20,5 +20,5 @@ jobs:
       - name: Upload built mods
         uses: actions/upload-artifact@v4
         with:
-          name: proxy-dll-builds
+          name: mixed-input-diak-mods
           path: build/
