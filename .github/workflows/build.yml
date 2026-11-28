@@ -26,7 +26,7 @@ jobs:
             echo "Action run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
             echo ""
             echo "MD5 hashes:"
-            cd build && find . -name '*.dll' | sort | xargs md5sum
+            (cd build && find . -name '*.dll' | sort | xargs md5sum)
           } > metadata.txt
           mv metadata.txt build/metadata.txt
           cat build/metadata.txt
