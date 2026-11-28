@@ -17,6 +17,20 @@ jobs:
       - name: Build & verify all game DLLs
         run: make -j verify
 
+      - name: Generate metadata.txt
+        run: |
+          {
+            echo "Branch: ${{ github.ref_name }}"
+            echo "Commit: ${{ github.sha }}"
+            echo "Commit URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
+            echo "Action run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
+            echo ""
+            echo "MD5 hashes:"
+            cd build && find . -name '*.dll' | sort | xargs md5sum
+          } > metadata.txt
+          mv metadata.txt build/metadata.txt
+          cat build/metadata.txt
+
       - name: Upload built mods
         uses: actions/upload-artifact@v4
         with:
