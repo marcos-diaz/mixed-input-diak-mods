@@ -22,7 +22,6 @@ jobs:
           {
             echo "Branch: ${{ github.ref_name }}"
             echo "Commit: ${{ github.sha }}"
-            echo "Commit URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}"
             echo "Action run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}"
             echo ""
             echo "MD5 hashes:"
