@@ -1,10 +1,10 @@
 // Generic proxy DLL entry point.
 // Shared core modules (reused across every game build):
 //   - lib/hook.cpp         : Generic x64 PE scan and inline trampoline patching
-//   - lib/directInput.cpp  : Generic DirectInput8 thumbstick polling & XInput filtering
+//   - lib/gamepad.cpp      : Generic DirectInput8 thumbstick polling & XInput filtering
 // Per-proxy forwarding module (selected per game in Makefile):
-//   - lib/proxyVersion.cpp + lib/version.def : forwards all 17 System32\version.dll exports
-//   - lib/proxyDinput8.cpp + lib/dinput8.def : forwards all 6 System32\dinput8.dll exports
+//   - lib/version.cpp + lib/version.def : forwards all 17 System32\version.dll exports
+//   - lib/dinput8.cpp + lib/dinput8.def : forwards all 6 System32\dinput8.dll exports
 // Per-game module (linked one per build/<game>/<proxy>.dll):
 //   - <game_name>.cpp implementing mod::game::Install()
 

@@ -2,7 +2,7 @@ CXX      := x86_64-w64-mingw32-g++
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -D_WIN32_WINNT=0x0601 -DUNICODE -D_UNICODE
 LDFLAGS  := -static -static-libgcc -static-libstdc++ -Wl,--enable-stdcall-fixup -s -luser32 -ldxguid
 
-COMMON  := src/lib/dllmain.cpp src/lib/hook.cpp src/lib/directInput.cpp
+COMMON  := src/lib/dllmain.cpp src/lib/hook.cpp src/lib/gamepad.cpp
 HEADERS := $(wildcard src/headers/*.h)
 
 GAMES   := $(patsubst src/%.cpp,%,$(wildcard src/*.cpp))
@@ -40,12 +40,12 @@ $(GAMES:%=build/%):
 $(DINPUT8): %: build/%/dinput8.dll
 $(VERSION): %: build/%/version.dll
 
-build/%/dinput8.dll: src/%.cpp $(COMMON) src/lib/proxyDinput8.cpp src/lib/dinput8.def $(HEADERS) | build/%
-	$(CXX) $(CXXFLAGS) -shared $(COMMON) src/lib/proxyDinput8.cpp $< src/lib/dinput8.def $(LDFLAGS) -o $@
+build/%/dinput8.dll: src/%.cpp $(COMMON) src/lib/dinput8.cpp src/lib/dinput8.def $(HEADERS) | build/%
+	$(CXX) $(CXXFLAGS) -shared $(COMMON) src/lib/dinput8.cpp $< src/lib/dinput8.def $(LDFLAGS) -o $@
 	$(file >$(@D)/install.txt,$(INSTALL_TXT))
 
-build/%/version.dll: src/%.cpp $(COMMON) src/lib/proxyVersion.cpp src/lib/version.def $(HEADERS) | build/%
-	$(CXX) $(CXXFLAGS) -shared $(COMMON) src/lib/proxyVersion.cpp $< src/lib/version.def $(LDFLAGS) -o $@
+build/%/version.dll: src/%.cpp $(COMMON) src/lib/version.cpp src/lib/version.def $(HEADERS) | build/%
+	$(CXX) $(CXXFLAGS) -shared $(COMMON) src/lib/version.cpp $< src/lib/version.def $(LDFLAGS) -o $@
 	$(file >$(@D)/install.txt,$(INSTALL_TXT))
 
 install:
