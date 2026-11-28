@@ -1,0 +1,26 @@
+name: Build Game Mods
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 toolchain
+        run: make install
+
+      - name: Build & verify all game DLLs
+        run: make -j verify
+
+      - name: Upload built mods
+        uses: actions/upload-artifact@v4
+        with:
+          name: proxy-dll-builds
+          path: build/

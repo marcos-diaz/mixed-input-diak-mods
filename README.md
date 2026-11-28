@@ -1,0 +1,90 @@
+# Mixed Input DIAK mods
+
+_DirectInput Axis as Analog Keyboard_
+
+## Supported Games
+
+| Title | Hook method | Steam App ID | Steam Build ID | Last tested |
+| :--- | :--- | :--- | :--- | :--- |
+| Enshrouded | `dinput8.dll` | `1203620` | [26430625](https://steamdb.info/patchnotes/26430625/) | Nov 2026 |
+| Horizon Forbidden West | `version.dll` | `2420110` | [14835813](https://steamdb.info/patchnotes/14835813/) | Nov 2026 |
+| The Witcher 3: Wild Hunt | `dinput8.dll` | `292030` | [26940956](https://steamdb.info/patchnotes/26940956/) | Nov 2026 |
+
+## Intro
+
+Some game developers are ignoring players now use handhelds or controllers with trackpads/gyro mouse emulation, making the old assumptions about gamepad input obsolete.
+
+For games without mixed input support, other mods attempt to solve the issue by forcing mouse input into the gamepad logic (overriding thumbstick or native gyro), or by tapping into the input switching mechanism of the game. These solutions non-ideal, as many times there are hardcoded deadzones and acceleration, and require figuring out per-game exploits.
+
+This mod toolkit aims for a much more universal solution, without messing with the mouse input, but injecting analog character movement as if it was coming from the keyboard.
+
+## How it works
+
+Most games have a `move(float x, float y)` function, that is eventually called when using a gamepad or a keyboard.
+
+```
+                   +-------------------+                            +--------------------+
+Xinput gamepad --> |                   | --> move(0.75f, 0,25f) --> |                    |
+                   | Input/UI switcher |                            | Character movement |
+Keyboard --------> |                   | --> move(0.0f, 1.0f) ----> |                    |
+                   +-------------------+                            +--------------------+
+```
+
+
+This mod calls the move function with analog values from a DirectInput gamepad, but in a way the game thinks the input is still coming from a keyboard.
+```
+                   +-------------------+                            +--------------------+
+Xinput gamepad --X |                   |                            |                    |
+                   | Input/UI switcher |                            | Character movement |
+Keyboard --------> |                   | --> move(0.75f, 0,25f) --> |                    |
+                   +-------------------+      ^                     +--------------------+
+                                              |
+DirectInput gamepad --------------------------+
+```
+
+## Limitations
+- Player must have a DirectInput capable gamepad, or emulate one.
+- Player is expected to use a gamepad profile in which all other buttons (but thumbstick) are mapped to keyboard keys.
+- Steam Input must be disabled (since otherwise it translates DirectInput into XInput).
+- The UI/HUD of the game will remain in KBM mode.
+- No support for gamepad analog triggers for now.
+
+## Dev prerequisites
+
+- **Windows:**
+  ```powershell
+  winget install -e --id ezwinports.make
+  make install
+  ```
+
+- **Linux:**
+  ```sh
+  sudo apt-get install make
+  make install
+  ```
+
+## Dev commands
+
+| Command | Description |
+| :--- | :--- |
+| `make install` | Install the MinGW-w64 toolchain (`winget` on Windows, `apt-get` on Linux). |
+| `make` | Build all game mods into `build/<game>/<proxy>.dll` (add `-j` to build in parallel). |
+| `make <game>` | Build any specific game target (`horizon_forbidden_west`, `enshrouded`, `the_witcher_3`, etc.). |
+| `make verify` | Build all targets and verify no MinGW runtime DLL dependencies exist via `objdump`. |
+| `make clean` | Delete the `build/` output directory. |
+
+## Legal
+
+- This modification was developed using legally acquired software and requires a valid, legally obtained Steam copy of the base game to function.
+- This software operates alongside the original game files at runtime. It does not modify, patch, or redistribute any proprietary game executables or copyrighted assets.
+- No digital rights management (DRM), anti-tamper, or copy-protection mechanisms were broken, bypassed, or circumvented during the development of this software, nor does this tool bypass such protections at runtime.
+- Any analysis of the original game executables was strictly limited to input-handling logic for the sole purpose of achieving interoperability with external hardware and software.
+- This software is provided 'as is' without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. In no event shall the authors be liable for any claim, damages, or other liability arising from its use.
+
+# Slop warning
+
+This piece of software was created with generative AI, but was reviewed and cleaned up by a human (myself). I made sure the AI is not doing anything absolutely crazy, but there are many magic numbers/structs that I could not validate myself, and I had to trust not to be hallucinated.
+
+I tried to remove as much bloat as possible, the code it is now about 20% of what it was originally, but removing the remaining bloat becomes exponentially more tedious.
+
+I don't claim authorship of this code, credit belongs to the open-source community whose code and collective knowledge were ingested by AI models without attribution or respect for their original software licenses.
