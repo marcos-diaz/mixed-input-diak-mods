@@ -67,10 +67,10 @@ DirectInput gamepad --------------------------+
 
 | Command | Description |
 | :--- | :--- |
-| `make install` | Install the MinGW-w64 toolchain (`winget` on Windows, `apt-get` on Linux). |
-| `make` | Build all game mods into `build/<game>/<proxy>.dll` (add `-j` to build in parallel). |
-| `make <game>` | Build any specific game target (`horizon_forbidden_west`, `enshrouded`, `the_witcher_3`, etc.). |
-| `make verify` | Build all targets and verify no MinGW runtime DLL dependencies exist via `objdump`. |
+| `make install` | Install dependencies such as MinGW-w64 |
+| `make` | Build all game mods into respective `build/<game>/<proxy>.dll` |
+| `make <game>` | Build any specific game target. |
+| `make verify` | Build all targets and verify DLL dependencies. |
 | `make clean` | Delete the `build/` output directory. |
 
 ## Legal
