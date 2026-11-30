@@ -2,7 +2,7 @@
 // Skips XInput devices via RawInput "IG_" VID/PID matching, normalizes axes with 0 deadzone
 // (+Y = Up/Forward), and gates input on process window focus.
 
-#include "../headers/directInput.h"
+#include "../headers/gamepad.h"
 
 #ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0601

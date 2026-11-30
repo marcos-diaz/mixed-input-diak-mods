@@ -3,7 +3,7 @@
 // returned packed Vec2f without switching the game out of KeyboardMouse mode.
 
 #include "headers/game.h"
-#include "headers/directInput.h"
+#include "headers/gamepad.h"
 #include "headers/hook.h"
 
 #include <cstdint>

@@ -4,7 +4,7 @@
 // PC (Keyboard/Mouse) input mode (`m_lastUsedDevice == 1 || 2`).
 
 #include "headers/game.h"
-#include "headers/directInput.h"
+#include "headers/gamepad.h"
 #include "headers/hook.h"
 
 #include <cstdint>

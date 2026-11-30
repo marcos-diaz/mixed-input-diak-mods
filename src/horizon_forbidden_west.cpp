@@ -2,7 +2,7 @@
 // Hooks FUN_1401c7460 and injects DirectInput left-stick X/Y floats into `outState`.
 
 #include "headers/game.h"
-#include "headers/directInput.h"
+#include "headers/gamepad.h"
 #include "headers/hook.h"
 
 #include <cstdint>
