@@ -33,5 +33,5 @@ jobs:
       - name: Upload built mods
         uses: actions/upload-artifact@v4
         with:
-          name: mixed-input-diak-mods
+          name: mixed-input-mods
           path: build/

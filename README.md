@@ -1,6 +1,6 @@
-# Mixed Input DIAK mods
+# Mixed Input mods
 
-_DirectInput Axis as Analog Keyboard_
+_A reusable toolkit for achieving analog character movement, while the game stays in KBM mode_
 
 ## Supported Games
 
@@ -16,7 +16,9 @@ Some game developers are ignoring players now use handhelds or controllers with 
 
 For games without mixed input support, other mods attempt to solve the issue by forcing mouse input into the gamepad logic (overriding thumbstick or native gyro), or by tapping into the input switching mechanism of the game. These solutions are non-ideal, as many times there is hardcoded deadzone and acceleration, and requires figuring out per-game exploits.
 
-This mod toolkit aims for a much more universal solution, without messing with the mouse input, but injecting analog character movement as if it was coming from the keyboard.
+This mod toolkit aims for a much more universal solution, without messing with the mouse input, but injecting analog character movement as if it was coming from the keyboard. Providing boilerplate that can be reused by many different games.
+
+DirectInput is used because most games ignore it, so there is no need to mess with how each game processes XInput.
 
 ## How it works
 
