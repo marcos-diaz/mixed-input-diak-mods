@@ -7,7 +7,7 @@ _A reusable toolkit for achieving analog character movement, while the game stay
 | Title | Hook method | Steam App ID | Steam Build ID | Last tested |
 | :--- | :--- | :--- | :--- | :--- |
 | Dead Space (2023) | `dinput8.dll` | `1693980` | [10602756](https://steamdb.info/app/1693980/patchnotes/) | Nov 2026 |
-| Enshrouded | `dinput8.dll` | `1203620` | [26430625](https://steamdb.info/app/1203620/patchnotes/) | Nov 2026 |
+| Enshrouded | `dinput8.dll` | `1203620` | [27063612](https://steamdb.info/app/1203620/patchnotes/) | Dec 2026 |
 | Horizon Forbidden West | `version.dll` | `2420110` | [14835813](https://steamdb.info/app/2420110/patchnotes/) | Nov 2026 |
 | The Witcher 3: Wild Hunt | `dinput8.dll` | `292030` | [26940956](https://steamdb.info/app/292030/patchnotes/) | Nov 2026 |
 
