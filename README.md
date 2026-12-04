@@ -52,6 +52,7 @@ DirectInput gamepad --------------------------+
 - Steam Input must be disabled (since otherwise it translates DirectInput into XInput).
 - The UI/HUD of the game will remain in KBM mode.
 - No support for gamepad analog triggers for now.
+- Linux support is not tested.
 
 ## Dev prerequisites
 
