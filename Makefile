@@ -6,13 +6,14 @@ COMMON  := src/lib/dllmain.cpp src/lib/hook.cpp src/lib/gamepad.cpp
 HEADERS := $(wildcard src/headers/*.h)
 
 GAMES   := $(patsubst src/%.cpp,%,$(wildcard src/*.cpp))
-VERSION := $(filter horizon_forbidden_west,$(GAMES))
+VERSION := $(filter horizon_forbidden_west resident_evil_2,$(GAMES))
 DINPUT8 := $(filter-out $(VERSION),$(GAMES))
 TARGETS := $(VERSION:%=build/%/version.dll) $(DINPUT8:%=build/%/dinput8.dll)
 
 EXE_dead_space             := Dead Space.exe
 EXE_enshrouded             := enshrouded.exe
 EXE_horizon_forbidden_west := HorizonForbiddenWest.exe
+EXE_resident_evil_2        := re2.exe
 EXE_the_witcher_3          := bin\x64_dx12\witcher3.exe
 
 ifeq ($(OS),Windows_NT)
